@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel - HRIDOY MELA</title>
+  <style>
+    :root {
+      --bg-body: #090c14;
+      --bg-surface: #111623;
+      --bg-card: #151b2b;
+      --border: #222b42;
+      --red: #e50914;
+      --red-glow: rgba(229, 9, 20, 0.4);
+      --gold: #f59e0b;
+      --green: #22c55e;
+      --text: #ffffff;
+      --muted: #94a3b8;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg-body);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    input, select, textarea {
+      font-family: inherit;
+      color: #fff;
+      background: var(--bg-body);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 14px;
+      width: 100%;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--red);
+    }
+
+    /* ============ LOGIN SCREEN ============ */
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at top, rgba(229, 9, 20, 0.16), transparent 55%), var(--bg-body);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 30px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--red);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 14px var(--red-glow);
+      flex-shrink: 0;
+    }
+
+    .brand-icon svg {
+      width: 12px;
+      height: 12px;
+      fill: #fff;
+      margin-left: 2px;
+    }
+
+    .login-sub {
+      color: var(--muted);
+      font-size: 13.5px;
+      margin: 8px 0 22px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    .btn-red {
+      background: var(--red);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 20px var(--red-glow);
+      transition: transform 0.15s, background 0.2s;
+    }
+
+    .btn-red:hover {
+      background: #f41622;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--red);
+      color: #fff;
+    }
+
+    .demo-hint {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px dashed var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* ============ ADMIN LAYOUT ============ */
+    .admin-app {
+      display: none;
+      min-height: 100vh;
+    }
+
+    .admin-app.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(17, 22, 35, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .layout {
+      display: flex;
+      flex: 1;
+    }
+
+    .sidebar {
+      width: 240px;
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border);
+      padding: 18px 14px;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .nav-tab {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      text-align: left;
+      border: 1px solid transparent;
+    }
+
+    .nav-tab.active {
+      background: rgba(229, 9, 20, 0.12);
+      border-color: #7f1d1d;
+      color: #fff;
+    }
+
+    .nav-tab:hover:not(.active) {
+      background: rgba(255, 255, 255, 0.04);
+      color: #fff;
+    }
+
+    .mobile-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 12px 16px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      scrollbar-width: none;
+    }
+
+    .mobile-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mobile-tabs .nav-tab {
+      white-space: nowrap;
+      padding: 8px 14px;
+      font-size: 13px;
+      background: var(--bg-card);
+      border-color: var(--border);
+    }
+
+    .content {
+      flex: 1;
+      padding: 20px 16px 60px;
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .page-title {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* ============ STATS ============ */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .stat-label {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .stat-num {
+      font-size: 26px;
+      font-weight: 800;
+    }
+
+    .stat-num.red { color: var(--red); }
+    .stat-num.gold { color: var(--gold); }
+    .stat-num.green { color: var(--green); }
+
+    /* ============ TOOLBAR & LIST ============ */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .toolbar input {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .toolbar select {
+      width: auto;
+      min-width: 130px;
+    }
+
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .item-row {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .item-thumb {
+      width: 52px;
+      height: 74px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: #0d111c;
+      flex-shrink: 0;
+    }
+
+    .item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .item-title {
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 4px;
+    }
+
+    .item-meta {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .tag-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+    }
+
+    .tag-badge.featured {
+      background: rgba(229, 9, 20, 0.16);
+      border-color: #991b1b;
+      color: #fca5a5;
+    }
+
+    .row-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-sm {
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+    }
+
+    .btn-sm.edit:hover { border-color: var(--gold); color: var(--gold); }
+    .btn-sm.del:hover { border-color: var(--red); color: var(--red); }
+
+    /* ============ FORM CARD ============ */
+    .panel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .genre-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--bg-body);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .chip.selected {
+      background: rgba(229, 9, 20, 0.18);
+      border-color: var(--red);
+      color: #fff;
+    }
+
+    .toggle-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin: 6px 0 16px;
+    }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .toggle-label input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--red);
+    }
+
+    .preview-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .preview-img {
+      width: 64px;
+      height: 92px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: var(--bg-body);
+    }
+
+    /* ============ EXPORT BOX ============ */
+    .code-area {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.5;
+      min-height: 240px;
+      background: #06080e;
+      color: #cbd5e1;
+    }
+
+    .steps-box {
+      background: rgba(229, 9, 20, 0.08);
+      border: 1px solid #7f1d1d;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #e2e8f0;
+      margin-bottom: 16px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 999;
+      background: #16a34a;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: none;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .toast.show { display: block; }
+
+    @media (min-width: 768px) {
+      .stats-grid { grid-template-columns: repeat(4, 1fr); }
+      .form-grid { grid-template-columns: repeat(2, 1fr); }
+      .span-2 { grid-column: span 2; }
+    }
+
+    @media (min-width: 960px) {
+      .sidebar { display: flex; }
+      .mobile-tabs { display: none; }
+      .content { padding: 28px 30px 60px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= LOGIN SCREEN ================= -->
+  <div class="login-wrap" id="loginView">
+    <div class="login-card">
+      <div class="brand">
+        <span class="brand-icon">
+          <svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"/></svg>
+        </span>
+        <span>HRIDOY MELA <span style="color:var(--red);font-size:14px;">ADMIN</span></span>
+      </div>
+      <p class="login-sub">Sign in to manage movies, TV series, and GitHub export data.</p>
+
+      <form onsubmit="handleLogin(event)">
+        <div class="field">
+          <label>Username</label>
+          <input type="text" id="loginUser" placeholder="Enter username" required />
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input type="password" id="loginPass" placeholder="Enter password" required />
+        </div>
+        <button type="submit" class="btn-red" style="width:100%;margin-top:6px;">Login to Dashboard</button>
+      </form>
+
+      <div class="demo-hint">
+        Default Login: <strong>admin</strong> / Password: <strong>hridoy123</strong><br />
+        (কোডের ভেতর থেকে পাসওয়ার্ড পরিবর্তন করতে পারবেন)
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ADMIN DASHBOARD ================= -->
+  <div class="admin-app" id="adminApp">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon">
+          <svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"/></svg>
+        </span>
+        <span>HRIDOY MELA <span style="color:var(--red);font-size:13px;">PANEL</span></span>
+      </div>
+      <div class="top-actions">
+        <a href="index.html" class="btn-outline" target="_blank">🌐 View Site</a>
+        <button class="btn-outline" onclick="logout()">Logout</button>
+      </div>
+    </header>
+
+    <!-- Mobile Nav -->
+    <div class="mobile-tabs">
+      <button class="nav-tab active" data-tab="dashboard" onclick="switchTab('dashboard')">📊 Dashboard</button>
+      <button class="nav-tab" data-tab="manage" onclick="switchTab('manage')">🎬 All Content</button>
+      <button class="nav-tab" data-tab="add" onclick="openNewForm()">➕ Add New</button>
+      <button class="nav-tab" data-tab="export" onclick="switchTab('export')">🚀 GitHub Export</button>
+    </div>
+
+    <div class="layout">
+      <!-- Desktop Sidebar -->
+      <aside class="sidebar">
+        <button class="nav-tab active" data-tab="dashboard" onclick="switchTab('dashboard')">📊 Dashboard</button>
+        <button class="nav-tab" data-tab="manage" onclick="switchTab('manage')">🎬 Manage Movies & Series</button>
+        <button class="nav-tab" data-tab="add" onclick="openNewForm()">➕ Add New Movie / Series</button>
+        <button class="nav-tab" data-tab="export" onclick="switchTab('export')">🚀 Export for GitHub</button>
+      </aside>
+
+      <main class="content">
+        <!-- TAB 1: DASHBOARD -->
+        <section id="tab-dashboard">
+          <div class="page-title">
+            <span>Dashboard Overview</span>
+            <button class="btn-red" onclick="openNewForm()">+ Add Movie / Series</button>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-label">Total Movies</div>
+              <div class="stat-num red" id="statMovies">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">TV Series</div>
+              <div class="stat-num" id="statSeries">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Featured (Hero)</div>
+              <div class="stat-num gold" id="statFeatured">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Hot Trending</div>
+              <div class="stat-num green" id="statHot">0</div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h3 style="margin-bottom:14px;font-size:17px;">Recently Added</h3>
+            <div class="item-list" id="recentList"></div>
+          </div>
+        </section>
+
+        <!-- TAB 2: MANAGE CONTENT -->
+        <section id="tab-manage" style="display:none;">
+          <div class="page-title">
+            <span>Manage Movies & TV Series</span>
+            <button class="btn-red" onclick="openNewForm()">+ Add New</button>
+          </div>
+
+          <div class="toolbar">
+            <input type="text" id="filterSearch" placeholder="Search by title..." oninput="renderManageList()" />
+            <select id="filterType" onchange="renderManageList()">
+              <option value="all">All Types</option>
+              <option value="movie">Movies Only</option>
+              <option value="series">TV Series Only</option>
+            </select>
+          </div>
+
+          <div class="item-list" id="manageList"></div>
+        </section>
+
+        <!-- TAB 3: ADD / EDIT FORM -->
+        <section id="tab-add" style="display:none;">
+          <div class="page-title">
+            <span id="formHeading">Add New Movie / Series</span>
+            <button class="btn-outline" onclick="switchTab('manage')">← Back to List</button>
+          </div>
+
+          <form class="panel-card" onsubmit="saveItem(event)">
+            <input type="hidden" id="editId" />
+            <div class="form-grid">
+              <div class="field">
+                <label>Title *</label>
+                <input type="text" id="fTitle" placeholder="e.g. Drones" required />
+              </div>
+
+              <div class="field">
+                <label>Content Type *</label>
+                <select id="fType" onchange="toggleSeasonField()">
+                  <option value="movie">Movie</option>
+                  <option value="series">TV Series</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label>Release Year *</label>
+                <input type="text" id="fYear" value="2026" required />
+              </div>
+
+              <div class="field" id="seasonWrap" style="display:none;">
+                <label>Seasons Label</label>
+                <input type="text" id="fSeasons" placeholder="e.g. 1 Seasons" value="1 Seasons" />
+              </div>
+
+              <div class="field">
+                <label>Rating (0.0 - 10.0)</label>
+                <input type="text" id="fRating" value="8.0" />
+              </div>
+
+              <div class="field">
+                <label>File Size</label>
+                <input type="text" id="fSize" placeholder="e.g. 1.45 GB" value="1.50 GB" />
+              </div>
+
+              <div class="field">
+                <label>Initial Views</label>
+                <input type="number" id="fViews" value="50" />
+              </div>
+
+              <div class="field span-2">
+                <label>Poster Image URL (খালি রাখলে অটো পোস্টার তৈরি হবে)</label>
+                <input type="url" id="fPoster" placeholder="https://example.com/poster.jpg" oninput="updatePreview()" />
+                <div class="preview-box">
+                  <img id="posterPreview" class="preview-img" src="" alt="Preview" />
+                  <span style="font-size:12.5px;color:var(--muted);">Live Poster Preview</span>
+                </div>
+              </div>
+
+              <div class="field span-2">
+                <label>Video MP4 / Stream Link *</label>
+                <input type="url" id="fVideo" placeholder="https://example.com/movie.mp4" required />
+              </div>
+
+              <div class="field span-2">
+                <label>Genres</label>
+                <div class="genre-chips" id="genreChips"></div>
+              </div>
+
+              <div class="field span-2">
+                <label>Overview / Description *</label>
+                <textarea id="fDesc" rows="3" placeholder="Write short movie story..." required></textarea>
+              </div>
+            </div>
+
+            <div class="toggle-row">
+              <label class="toggle-label">
+                <input type="checkbox" id="fFeatured" /> Featured Movie (Hero Banner)
+              </label>
+              <label class="toggle-label">
+                <input type="checkbox" id="fHot" /> 🔥 Hot (Most Watched)
+              </label>
+            </div>
+
+            <div style="display:flex;gap:12px;flex-wrap:wrap;">
+              <button type="submit" class="btn-red">💾 Save Content</button>
+              <button type="button" class="btn-outline" onclick="switchTab('manage')">Cancel</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- TAB 4: EXPORT FOR GITHUB -->
+        <section id="tab-export" style="display:none;">
+          <div class="page-title">
+            <span>Export Data for GitHub Pages</span>
+          </div>
+
+          <div class="steps-box">
+            <strong>কীভাবে GitHub-এ আপনার ওয়েবসাইট আপডেট করবেন:</strong><br />
+            ১. নিচের <strong>"Copy Catalog Code"</strong> বাটনে ক্লিক করুন।<br />
+            ২. আপনার GitHub রিপোজিটরির <code>index.html</code> ফাইলটি Edit করুন।<br />
+            ৩. সেখানে থাকা পুরোনো <code>const catalog = [...];</code> অংশটি মুছে এই কপি করা কোডটি পেস্ট করে <strong>Commit changes</strong> দিন!
+          </div>
+
+          <div class="panel-card" style="margin-bottom:20px;">
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+              <button class="btn-red" onclick="copyCatalogCode()">📋 Copy Catalog Code</button>
+              <button class="btn-outline" onclick="downloadJson()">⬇ Download JSON</button>
+              <button class="btn-outline" onclick="resetDemoData()">↺ Reset Default Data</button>
+            </div>
+            <textarea id="exportArea" class="code-area" readonly></textarea>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Saved!</div>
+
+  <script>
+    // ================= LOGIN CONFIG =================
+    // এখান থেকে আপনার অ্যাডমিন ইউজারনেম ও পাসওয়ার্ড পরিবর্তন করতে পারবেন
+    const ADMIN_USER = "admin";
+    const ADMIN_PASS = "hridoy123";
+
+    const STORAGE_KEY = "hridoy_mela_admin_catalog";
+    const GENRES_LIST = ["Action", "Crime", "Adventure", "Animation", "Drama", "Thriller", "Romance", "Sci-Fi"];
+    const DEMO_VIDEO = "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4";
+
+    function escXml(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function makePoster(title, sub, c1 = "#7f1d1d", c2 = "#090c14") {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="600" viewBox="0 0 400 600">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/>
+          </linearGradient>
+        </defs>
+        <rect width="400" height="600" fill="url(#g)"/>
+        <circle cx="200" cy="210" r="78" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+        <polygon points="184,182 184,238 232,210" fill="rgba(255,255,255,0.85)"/>
+        <text x="200" y="370" font-family="Arial,sans-serif" font-size="28" font-weight="800" fill="#ffffff" text-anchor="middle">${escXml(title)}</text>
+        <text x="200" y="408" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="3" fill="#e50914" text-anchor="middle">${escXml(sub)}</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    const DEFAULT_CATALOG = [
+      {
+        id: 1, title: "Drones", type: "movie", featured: true, hot: true, year: "2026",
+        rating: "8.2", views: 142, size: "1.85 GB", genres: ["Action", "Adventure"],
+        desc: "An elite mystic warrior confronts an ancient shadow empire using forgotten celestial power.",
+        poster: makePoster("DRONES", "HRIDOY MELA", "#5b1912", "#111827"), videoUrl: DEMO_VIDEO
+      },
+      {
+        id: 2, title: "Haiku", type: "movie", featured: true, hot: false, year: "2026",
+        rating: "8.0", views: 94, size: "1.40 GB", genres: ["Drama", "Adventure"],
+        desc: "A heartwarming road journey across scenic coastal highways with unexpected companionship.",
+        poster: makePoster("HAIKU", "FEATURED", "#9a4f2b", "#1e293b"), videoUrl: DEMO_VIDEO
+      },
+      {
+        id: 3, title: "The Money Maker", type: "movie", featured: true, hot: false, year: "2026",
+        rating: "7.0", views: 37, size: "1.65 GB", genres: ["Crime", "Drama"],
+        desc: "A brilliant engineer relocates abroad only to get entangled in high-stakes financial intrigue.",
+        poster: makePoster("MONEY MAKER", "CRIME DRAMA", "#334155", "#090c14"), videoUrl: DEMO_VIDEO
+      },
+      {
+        id: 9, title: "Dhindora", type: "series", seasons: "1 Seasons", hot: true, year: "2025",
+        rating: "8.8", views: 212, size: "3.20 GB", genres: ["Drama", "Adventure"],
+        desc: "A hilarious chain of events unfolds when an ordinary family wins an extraordinary prize.",
+        poster: makePoster("DHINDORA", "WEB SERIES", "#0284c7", "#0f172a"), videoUrl: DEMO_VIDEO
+      }
+    ];
+
+    let catalog = loadCatalog();
+    let selectedGenres = [];
+
+    function loadCatalog() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_CATALOG));
+    }
+
+    function saveCatalog() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(catalog));
+      refreshAll();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2500);
+    }
+
+    // ================= AUTH =================
+    function handleLogin(e) {
+      e.preventDefault();
+      const u = document.getElementById("loginUser").value.trim();
+      const p = document.getElementById("loginPass").value;
+      if (u === ADMIN_USER && p === ADMIN_PASS) {
+        sessionStorage.setItem("hm_admin_auth", "1");
+        enterAdmin();
+      } else {
+        alert("Wrong username or password!");
+      }
+    }
+
+    function logout() {
+      sessionStorage.removeItem("hm_admin_auth");
+      document.getElementById("adminApp").classList.remove("active");
+      document.getElementById("loginView").style.display = "flex";
+    }
+
+    function enterAdmin() {
+      document.getElementById("loginView").style.display = "none";
+      document.getElementById("adminApp").classList.add("active");
+      refreshAll();
+    }
+
+    if (sessionStorage.getItem("hm_admin_auth") === "1") {
+      enterAdmin();
+    }
+
+    // ================= TABS =================
+    function switchTab(tab) {
+      ["dashboard", "manage", "add", "export"].forEach(t => {
+        document.getElementById(`tab-${t}`).style.display = t === tab ? "block" : "none";
+      });
+      document.querySelectorAll(".nav-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tab);
+      });
+      if (tab === "export") updateExportBox();
+    }
+
+    // ================= RENDERING =================
+    function refreshAll() {
+      document.getElementById("statMovies").textContent = catalog.filter(i => i.type === "movie").length;
+      document.getElementById("statSeries").textContent = catalog.filter(i => i.type === "series").length;
+      document.getElementById("statFeatured").textContent = catalog.filter(i => i.featured).length;
+      document.getElementById("statHot").textContent = catalog.filter(i => i.hot).length;
+
+      const recent = [...catalog].reverse().slice(0, 5);
+      document.getElementById("recentList").innerHTML = recent.map(buildRowHtml).join("");
+      renderManageList();
+      updateExportBox();
+    }
+
+    function buildRowHtml(item) {
+      return `
+        <div class="item-row">
+          <img class="item-thumb" src="${item.poster}" alt="${escXml(item.title)}" />
+          <div class="item-info">
+            <div class="item-title">${escXml(item.title)}</div>
+            <div class="item-meta">
+              <span class="tag-badge">${item.type === "series" ? "TV SERIES" : "MOVIE"}</span>
+              ${item.featured ? `<span class="tag-badge featured">Featured</span>` : ""}
+              ${item.hot ? `<span class="tag-badge">🔥 Hot</span>` : ""}
+              <span>★ ${item.rating}</span>
+              <span>${item.year}</span>
+            </div>
+          </div>
+          <div class="row-actions">
+            <button class="btn-sm edit" onclick="editItem(${item.id})">Edit</button>
+            <button class="btn-sm del" onclick="deleteItem(${item.id})">Delete</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderManageList() {
+      const q = (document.getElementById("filterSearch").value || "").toLowerCase();
+      const type = document.getElementById("filterType").value;
+
+      const filtered = catalog.filter(i => {
+        const matchType = type === "all" || i.type === type;
+        const matchQ = i.title.toLowerCase().includes(q);
+        return matchType && matchQ;
+      });
+
+      document.getElementById("manageList").innerHTML = filtered.length
+        ? filtered.map(buildRowHtml).join("")
+        : `<p style="color:var(--muted);padding:12px;">No movies or series found.</p>`;
+    }
+
+    // ================= ADD / EDIT =================
+    function renderGenreChips() {
+      document.getElementById("genreChips").innerHTML = GENRES_LIST.map(g => `
+        <button type="button" class="chip ${selectedGenres.includes(g) ? "selected" : ""}" onclick="toggleGenre('${g}')">${g}</button>
+      `).join("");
+    }
+
+    function toggleGenre(g) {
+      if (selectedGenres.includes(g)) selectedGenres = selectedGenres.filter(x => x !== g);
+      else selectedGenres.push(g);
+      renderGenreChips();
+    }
+
+    function toggleSeasonField() {
+      const isSeries = document.getElementById("fType").value === "series";
+      document.getElementById("seasonWrap").style.display = isSeries ? "block" : "none";
+    }
+
+    function updatePreview() {
+      const url = document.getElementById("fPoster").value.trim();
+      const title = document.getElementById("fTitle").value.trim() || "PREVIEW";
+      document.getElementById("posterPreview").src = url || makePoster(title.toUpperCase(), "HRIDOY MELA");
+    }
+
+    function openNewForm() {
+      document.getElementById("editId").value = "";
+      document.getElementById("formHeading").textContent = "Add New Movie / Series";
+      document.getElementById("fTitle").value = "";
+      document.getElementById("fType").value = "movie";
+      document.getElementById("fYear").value = "2026";
+      document.getElementById("fSeasons").value = "1 Seasons";
+      document.getElementById("fRating").value = "8.0";
+      document.getElementById("fSize").value = "1.50 GB";
+      document.getElementById("fViews").value = "50";
+      document.getElementById("fPoster").value = "";
+      document.getElementById("fVideo").value = DEMO_VIDEO;
+      document.getElementById("fDesc").value = "";
+      document.getElementById("fFeatured").checked = false;
+      document.getElementById("fHot").checked = false;
+      selectedGenres = ["Action"];
+      toggleSeasonField();
+      renderGenreChips();
+      updatePreview();
+      switchTab("add");
+    }
+
+    function editItem(id) {
+      const item = catalog.find(i => i.id === id);
+      if (!item) return;
+
+      document.getElementById("editId").value = item.id;
+      document.getElementById("formHeading").textContent = `Edit: ${item.title}`;
+      document.getElementById("fTitle").value = item.title;
+      document.getElementById("fType").value = item.type;
+      document.getElementById("fYear").value = item.year;
+      document.getElementById("fSeasons").value = item.seasons || "1 Seasons";
+      document.getElementById("fRating").value = item.rating;
+      document.getElementById("fSize").value = item.size || "1.50 GB";
+      document.getElementById("fViews").value = item.views || 0;
+      document.getElementById("fPoster").value = item.poster.startsWith("data:") ? "" : item.poster;
+      document.getElementById("fVideo").value = item.videoUrl;
+      document.getElementById("fDesc").value = item.desc;
+      document.getElementById("fFeatured").checked = !!item.featured;
+      document.getElementById("fHot").checked = !!item.hot;
+      selectedGenres = [...(item.genres || [])];
+
+      toggleSeasonField();
+      renderGenreChips();
+      document.getElementById("posterPreview").src = item.poster;
+      switchTab("add");
+    }
+
+    function saveItem(e) {
+      e.preventDefault();
+      const editId = document.getElementById("editId").value;
+      const title = document.getElementById("fTitle").value.trim();
+      const type = document.getElementById("fType").value;
+      const posterInput = document.getElementById("fPoster").value.trim();
+
+      const obj = {
+        id: editId ? Number(editId) : (catalog.reduce((m, i) => Math.max(m, i.id), 0) + 1),
+        title,
+        type,
+        featured: document.getElementById("fFeatured").checked,
+        hot: document.getElementById("fHot").checked,
+        year: document.getElementById("fYear").value.trim(),
+        rating: document.getElementById("fRating").value.trim() || "0.0",
+        views: Number(document.getElementById("fViews").value) || 0,
+        size: document.getElementById("fSize").value.trim() || "1.20 GB",
+        genres: selectedGenres.length ? [...selectedGenres] : ["Drama"],
+        desc: document.getElementById("fDesc").value.trim(),
+        poster: posterInput || makePoster(title.toUpperCase(), type === "series" ? "WEB SERIES" : "HRIDOY MELA"),
+        videoUrl: document.getElementById("fVideo").value.trim()
+      };
+
+      if (type === "series") {
+        obj.seasons = document.getElementById("fSeasons").value.trim() || "1 Seasons";
+      }
+
+      if (editId) {
+        const idx = catalog.findIndex(i => i.id === Number(editId));
+        if (idx !== -1) catalog[idx] = obj;
+        showToast("Content updated successfully!");
+      } else {
+        catalog.unshift(obj);
+        showToast("New content added!");
+      }
+
+      saveCatalog();
+      switchTab("manage");
+    }
+
+    function deleteItem(id) {
+      if (!confirm("Are you sure you want to delete this item?")) return;
+      catalog = catalog.filter(i => i.id !== id);
+      saveCatalog();
+      showToast("Deleted!");
+    }
+
+    // ================= EXPORT =================
+    function updateExportBox() {
+      const code = `const catalog = ${JSON.stringify(catalog, null, 2)};`;
+      document.getElementById("exportArea").value = code;
+    }
+
+    function copyCatalogCode() {
+      const box = document.getElementById("exportArea");
+      box.select();
+      navigator.clipboard.writeText(box.value).then(() => {
+        showToast("Catalog code copied! Paste it into index.html");
+      });
+    }
+
+    function downloadJson() {
+      const blob = new Blob([JSON.stringify(catalog, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "hridoy-mela-catalog.json";
+      a.click();
+    }
+
+    function resetDemoData() {
+      if (!confirm("Reset to default demo movies?")) return;
+      catalog = JSON.parse(JSON.stringify(DEFAULT_CATALOG));
+      saveCatalog();
+      showToast("Reset complete!");
+    }
+  </script>
+</body>
+</html>
