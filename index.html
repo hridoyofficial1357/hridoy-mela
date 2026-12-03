@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HRIDOY MELA - Movies & TV Shows</title>
+  <style>
+    :root {
+      --bg-body: #090c14;
+      --bg-surface: #111623;
+      --bg-card: #151b2b;
+      --bg-card-hover: #1b2336;
+      --border: #212a40;
+      --red: #e50914;
+      --red-dark: #b90710;
+      --red-glow: rgba(229, 9, 20, 0.45);
+      --gold: #f59e0b;
+      --green: #22c55e;
+      --text: #ffffff;
+      --muted: #94a3b8;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg-body);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    /* ================= HEADER ================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(9, 12, 20, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--red);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 12px var(--red-glow);
+      flex-shrink: 0;
+    }
+
+    .brand-icon svg {
+      width: 12px;
+      height: 12px;
+      fill: #fff;
+      margin-left: 2px;
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 22px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .desktop-nav a:hover,
+    .desktop-nav a.active {
+      color: #fff;
+    }
+
+    .desktop-req-btn {
+      display: none;
+      background: var(--red);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 0 16px var(--red-glow);
+    }
+
+    .hamburger {
+      width: 40px;
+      height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+    }
+
+    .hamburger svg {
+      width: 26px;
+      height: 26px;
+      stroke: #fff;
+      stroke-width: 2.3;
+    }
+
+    /* ================= MOBILE DRAWER ================= */
+    .drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(9, 12, 20, 0.98);
+      backdrop-filter: blur(14px);
+      display: none;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+
+    .drawer.open {
+      display: flex;
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-close {
+      font-size: 30px;
+      line-height: 1;
+      padding: 4px 10px;
+      color: #fff;
+    }
+
+    .drawer-menu {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .drawer-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #e2e8f0;
+      border: 1px solid transparent;
+      transition: 0.2s;
+    }
+
+    .drawer-item.active {
+      border-color: #7f1d1d;
+      background: rgba(229, 9, 20, 0.12);
+      color: #fff;
+    }
+
+    .drawer-item:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .drawer-sub {
+      display: none;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      padding: 6px 12px 12px;
+    }
+
+    .drawer-sub.open {
+      display: flex;
+    }
+
+    .drawer-sub button {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .drawer-sub button:hover {
+      border-color: var(--red);
+      color: #fff;
+    }
+
+    .drawer-req-btn {
+      margin-top: 14px;
+      width: 100%;
+      padding: 14px;
+      border-radius: 999px;
+      background: var(--red);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 24px var(--red-glow);
+    }
+
+    /* ================= HERO SLIDER ================= */
+    .hero {
+      position: relative;
+      width: 100%;
+      min-height: 460px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      background: #0d111c;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.5s ease;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(9, 12, 20, 0.25) 0%,
+        rgba(9, 12, 20, 0.55) 55%,
+        #090c14 100%
+      ),
+      linear-gradient(90deg, rgba(9, 12, 20, 0.85) 0%, rgba(9, 12, 20, 0.15) 65%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 40px 18px 26px;
+    }
+
+    .badge-featured {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--red);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 16px var(--red-glow);
+    }
+
+    .hero-title {
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+    }
+
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: #e2e8f0;
+    }
+
+    .star {
+      color: var(--gold);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .btn-red-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--red);
+      color: #fff;
+      padding: 12px 26px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 700;
+      box-shadow: 0 6px 22px var(--red-glow);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .btn-red-pill:hover {
+      background: #f41622;
+      transform: translateY(-2px);
+    }
+
+    .btn-glass-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 700;
+      transition: background 0.2s;
+    }
+
+    .btn-glass-pill:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .hero-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .hero-dot {
+      width: 28px;
+      height: 4px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.22);
+      transition: background 0.3s;
+    }
+
+    .hero-dot.active {
+      background: var(--red);
+      width: 38px;
+    }
+
+    /* ================= SEARCH BAR ================= */
+    .search-wrap {
+      max-width: 720px;
+      margin: 18px auto 34px;
+      padding: 0 18px;
+    }
+
+    .search-bar {
+      display: flex;
+      align-items: center;
+      background: #0e1320;
+      border: 1px solid #232c43;
+      border-radius: 999px;
+      padding: 6px 6px 6px 20px;
+      transition: border-color 0.25s;
+    }
+
+    .search-bar:focus-within {
+      border-color: var(--red);
+    }
+
+    .search-bar input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #fff;
+      font-size: 15px;
+    }
+
+    .search-bar input::placeholder {
+      color: #64748b;
+    }
+
+    .search-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 14px var(--red-glow);
+      flex-shrink: 0;
+    }
+
+    /* ================= MAIN SECTIONS ================= */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    .center-heading {
+      text-align: center;
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--red);
+      margin-bottom: 22px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--red);
+      background: var(--bg-card-hover);
+    }
+
+    .poster-box {
+      position: relative;
+      aspect-ratio: 2 / 3;
+      overflow: hidden;
+      background: #0c101b;
+    }
+
+    .poster-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .views-pill {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(11, 15, 25, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: #fff;
+    }
+
+    .card-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 12px;
+      flex: 1;
+    }
+
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .card-foot .rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: #e2e8f0;
+    }
+
+    .center-cta {
+      display: flex;
+      justify-content: center;
+      margin: 26px 0 46px;
+    }
+
+    /* ================= MOST WATCHED ================= */
+    .section-block {
+      margin-bottom: 42px;
+    }
+
+    .most-watched-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .carousel-wrap {
+      position: relative;
+    }
+
+    .h-scroll {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      padding-bottom: 12px;
+      scrollbar-width: none;
+    }
+
+    .h-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .rank-card {
+      position: relative;
+      flex: 0 0 150px;
+      aspect-ratio: 2 / 3;
+      border-radius: 14px;
+      overflow: visible;
+      cursor: pointer;
+    }
+
+    .rank-poster {
+      width: 100%;
+      height: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      position: relative;
+    }
+
+    .rank-poster img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hot-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: linear-gradient(90deg, #ef4444, #f97316);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    .type-badge {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(9, 12, 20, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .rank-num {
+      position: absolute;
+      bottom: -8px;
+      left: -6px;
+      font-size: 54px;
+      font-weight: 900;
+      line-height: 1;
+      color: #090c14;
+      -webkit-text-stroke: 2px #d97706;
+      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .arrow-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 5;
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.9);
+      color: #111;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    .arrow-left { left: -6px; }
+    .arrow-right { right: -6px; }
+
+    /* ================= GENRE CAROUSELS ================= */
+    .genre-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .genre-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--red);
+    }
+
+    .view-all-outline {
+      border: 1px solid #4c1d24;
+      background: rgba(229, 9, 20, 0.08);
+      color: #fda4af;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .view-all-outline:hover {
+      border-color: var(--red);
+      color: #fff;
+    }
+
+    .genre-card {
+      flex: 0 0 165px;
+    }
+
+    .red-track {
+      height: 3px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 4px;
+      margin-top: 4px;
+      overflow: hidden;
+    }
+
+    .red-track-fill {
+      width: 35%;
+      height: 100%;
+      background: var(--red);
+      border-radius: 4px;
+    }
+
+    /* ================= WATCH VIEW ================= */
+    #watchView {
+      display: none;
+      padding-bottom: 40px;
+    }
+
+    .back-bar {
+      max-width: 1100px;
+      margin: 14px auto 10px;
+      padding: 0 18px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+    }
+
+    .back-btn:hover {
+      color: #fff;
+      border-color: var(--red);
+    }
+
+    .player-shell {
+      max-width: 1100px;
+      margin: 0 auto 22px;
+      padding: 0 18px;
+    }
+
+    .video-box {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .video-box video {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .watch-details {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    .watch-title {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .meta-pill.red-border {
+      border-color: #991b1b;
+    }
+
+    .overview-box h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .overview-box p {
+      color: #cbd5e1;
+      font-size: 15px;
+      line-height: 1.65;
+      margin-bottom: 26px;
+    }
+
+    .download-card {
+      background: #121726;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 20px;
+      margin-bottom: 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .download-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      width: 100%;
+    }
+
+    .download-meta {
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* ================= ARCHIVE VIEW ================= */
+    #archiveView {
+      display: none;
+      padding: 24px 0 50px;
+    }
+
+    /* ================= FLOATING WIDGETS ================= */
+    .cw-pill {
+      position: fixed;
+      bottom: 20px;
+      left: 16px;
+      z-index: 900;
+      background: rgba(15, 20, 32, 0.94);
+      border: 1px solid #7f1d1d;
+      border-radius: 999px;
+      padding: 7px 14px 7px 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .cw-count {
+      background: var(--red);
+      color: #fff;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cw-popup {
+      position: fixed;
+      bottom: 72px;
+      left: 16px;
+      right: 16px;
+      max-width: 380px;
+      z-index: 950;
+      background: rgba(18, 24, 38, 0.97);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--red);
+      border-radius: 14px;
+      padding: 12px;
+      display: none;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+    }
+
+    .cw-popup.show {
+      display: flex;
+    }
+
+    .cw-thumb {
+      width: 50px;
+      height: 70px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .cw-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cw-live {
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+
+    .dot-green {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .cw-name {
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 4px;
+    }
+
+    .cw-watch {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f87171;
+    }
+
+    .scroll-top {
+      position: fixed;
+      bottom: 20px;
+      right: 16px;
+      z-index: 900;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #141a29;
+      border: 2px solid var(--red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+    }
+
+    /* ================= MODAL ================= */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 3000;
+      background: rgba(0, 0, 0, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 420px;
+      padding: 22px;
+    }
+
+    .modal-box h3 {
+      margin-bottom: 12px;
+      font-size: 20px;
+    }
+
+    .modal-box input,
+    .modal-box textarea {
+      width: 100%;
+      background: var(--bg-body);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      color: #fff;
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    /* ================= FOOTER ================= */
+    footer {
+      background: #040508;
+      border-top: 1px solid #161c2c;
+      padding: 40px 18px 85px;
+      margin-top: 40px;
+    }
+
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    .footer-brand {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .footer-sub {
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 320px;
+    }
+
+    .footer-col h4 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .footer-col a:hover {
+      color: #fff;
+    }
+
+    .footer-copy {
+      max-width: 1280px;
+      margin: 28px auto 0;
+      padding-top: 18px;
+      border-top: 1px solid #151a28;
+      color: #64748b;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    /* ================= RESPONSIVE DESKTOP ================= */
+    @media (min-width: 768px) {
+      .hero { min-height: 540px; }
+      .hero-title { font-size: 46px; }
+      .grid-2 { grid-template-columns: repeat(4, 1fr); gap: 18px; }
+      .genre-card { flex: 0 0 195px; }
+      .rank-card { flex: 0 0 175px; }
+      .footer-inner { grid-template-columns: 2fr 1fr 1fr; }
+      .footer-copy { text-align: left; }
+    }
+
+    @media (min-width: 1024px) {
+      .desktop-nav { display: flex; }
+      .desktop-req-btn { display: inline-flex; align-items: center; gap: 6px; }
+      .hamburger { display: none; }
+      .grid-2 { grid-template-columns: repeat(5, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVBAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#home" class="brand" onclick="goHome(event)">
+        <span class="brand-icon">
+          <svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"/></svg>
+        </span>
+        <span>HRIDOY MELA</span>
+      </a>
+
+      <nav class="desktop-nav">
+        <a href="#home" class="active" onclick="goHome(event)">Home</a>
+        <a href="#movies" onclick="openArchive('movie', 'All Movies')">Movies</a>
+        <a href="#series" onclick="openArchive('series', 'All TV Shows')">TV Shows</a>
+        <a href="#action" onclick="openArchive('genre', 'Action')">Genres</a>
+        <a href="#search" onclick="focusSearch()">Search</a>
+      </nav>
+
+      <button class="desktop-req-btn" onclick="openReqModal()">+ Request Movie</button>
+
+      <button class="hamburger" aria-label="Menu" onclick="toggleDrawer(true)">
+        <svg viewBox="0 0 24 24" fill="none">
+          <line x1="3" y1="6" x2="21" y2="6" stroke-linecap="round"/>
+          <line x1="3" y1="12" x2="21" y2="12" stroke-linecap="round"/>
+          <line x1="3" y1="18" x2="21" y2="18" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- MOBILE MENU DRAWER -->
+  <div class="drawer" id="mobileDrawer">
+    <div class="drawer-head">
+      <a href="#home" class="brand" onclick="toggleDrawer(false); goHome(event)">
+        <span class="brand-icon">
+          <svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"/></svg>
+        </span>
+        <span>HRIDOY MELA</span>
+      </a>
+      <button class="drawer-close" onclick="toggleDrawer(false)">&times;</button>
+    </div>
+
+    <div class="drawer-menu">
+      <button class="drawer-item active" onclick="toggleDrawer(false); goHome()">🏠 Home</button>
+      <button class="drawer-item" onclick="toggleDrawer(false); openArchive('movie', 'All Movies')">🎞 Movies ⌄</button>
+      <button class="drawer-item" onclick="toggleDrawer(false); openArchive('series', 'TV Shows')">📺 TV Shows</button>
+      <button class="drawer-item" onclick="toggleDrawer(false); openArchive('genre', 'Crime')">📡 Live TV</button>
+      <button class="drawer-item" onclick="toggleDrawer(false); focusSearch()">🔍 Search</button>
+      <button class="drawer-item" onclick="document.getElementById('drawerGenres').classList.toggle('open')">☰ Genres ⌄</button>
+
+      <div class="drawer-sub" id="drawerGenres">
+        <button onclick="toggleDrawer(false); openArchive('genre', 'Action')">Action</button>
+        <button onclick="toggleDrawer(false); openArchive('genre', 'Crime')">Crime</button>
+        <button onclick="toggleDrawer(false); openArchive('genre', 'Adventure')">Adventure</button>
+        <button onclick="toggleDrawer(false); openArchive('genre', 'Animation')">Animation</button>
+        <button onclick="toggleDrawer(false); openArchive('genre', 'Drama')">Drama</button>
+      </div>
+
+      <button class="drawer-item" onclick="toggleDrawer(false); openArchive('all', 'Software & Extras')">⬇ Software</button>
+
+      <button class="drawer-req-btn" onclick="toggleDrawer(false); openReqModal()">⊕ Request Movie</button>
+    </div>
+  </div>
+
+  <!-- ================= HOME VIEW ================= -->
+  <main id="homeView">
+    <!-- HERO SLIDER -->
+    <section class="hero" id="heroSection">
+      <img class="hero-bg" id="heroBg" src="" alt="Featured" />
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <div class="badge-featured">⚡ FEATURED MOVIE</div>
+        <h1 class="hero-title" id="heroTitle">Drones</h1>
+        <div class="hero-meta">
+          <span><span class="star">★</span> <span id="heroRating">8.2</span></span>
+          <span id="heroYear">2026</span>
+        </div>
+        <div class="hero-actions">
+          <button class="btn-red-pill" id="heroPlayBtn">▶ Play Now</button>
+          <button class="btn-glass-pill" id="heroInfoBtn">ⓘ More Info</button>
+        </div>
+        <div class="hero-dots" id="heroDots"></div>
+      </div>
+    </section>
+
+    <!-- SEARCH BAR -->
+    <div class="search-wrap">
+      <form class="search-bar" onsubmit="handleSearch(event)">
+        <input type="text" id="searchInput" placeholder='Search for "Movies, Series"...' />
+        <button type="submit" class="search-btn" aria-label="Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5">
+            <circle cx="11" cy="11" r="7"/>
+            <line x1="16.5" y1="16.5" x2="21" y2="21"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+
+    <div class="container">
+      <!-- LATEST MOVIES -->
+      <section>
+        <h2 class="center-heading">Latest Movies</h2>
+        <div class="grid-2" id="latestMoviesGrid"></div>
+        <div class="center-cta">
+          <button class="btn-red-pill" onclick="openArchive('movie', 'All Movies')">🎞 View All Movies</button>
+        </div>
+      </section>
+
+      <!-- LATEST TV SERIES -->
+      <section>
+        <h2 class="center-heading">Latest TV Series</h2>
+        <div class="grid-2" id="latestSeriesGrid"></div>
+        <div class="center-cta">
+          <button class="btn-red-pill" onclick="openArchive('series', 'All Series')">📺 View All Series</button>
+        </div>
+      </section>
+
+      <!-- MOST WATCHED THIS WEEK -->
+      <section class="section-block">
+        <h2 class="most-watched-head">🔥 Most Watched This Week</h2>
+        <div class="carousel-wrap">
+          <button class="arrow-btn arrow-left" onclick="scrollRow('mostWatchedRow', -220)">‹</button>
+          <div class="h-scroll" id="mostWatchedRow"></div>
+          <button class="arrow-btn arrow-right" onclick="scrollRow('mostWatchedRow', 220)">›</button>
+        </div>
+      </section>
+
+      <!-- GENRE CAROUSELS -->
+      <div id="genreSections"></div>
+    </div>
+  </main>
+
+  <!-- ================= ARCHIVE / SEARCH VIEW ================= -->
+  <section id="archiveView" class="container">
+    <div style="margin-bottom: 18px;">
+      <button class="back-btn" onclick="goHome()">← Back to Home</button>
+    </div>
+    <h2 class="center-heading" id="archiveTitle">All Movies</h2>
+    <div class="grid-2" id="archiveGrid"></div>
+  </section>
+
+  <!-- ================= WATCH VIEW ================= -->
+  <section id="watchView">
+    <div class="back-bar">
+      <button class="back-btn" onclick="goHome()">← Back to Home</button>
+    </div>
+
+    <div class="player-shell">
+      <div class="video-box">
+        <video id="videoPlayer" controls playsinline poster="">
+          <source id="videoSource" src="" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+      </div>
+    </div>
+
+    <div class="watch-details">
+      <h1 class="watch-title" id="watchTitle">Movie Title</h1>
+
+      <div class="meta-pills">
+        <span class="meta-pill"><span class="star">★</span> <span id="watchRating">8.0/10</span></span>
+        <span class="meta-pill red-border">👁 <span id="watchViews">81 views</span></span>
+        <span class="meta-pill">📅 <span id="watchYear">2026</span></span>
+        <span class="meta-pill">🏷 <span id="watchGenres">Drama, Thriller</span></span>
+      </div>
+
+      <div class="overview-box">
+        <h3>Overview</h3>
+        <p id="watchDesc">Description goes here.</p>
+      </div>
+
+      <div class="download-card">
+        <div class="download-row">
+          <a href="#" id="downloadBtn" class="btn-red-pill" download>⬇ Download Video</a>
+          <span class="download-meta">File</span>
+        </div>
+        <div class="download-meta" id="fileSizeText">size: 1.45 GB</div>
+      </div>
+
+      <h2 style="font-size: 22px; font-weight: 800; margin-bottom: 16px;">Related Movies</h2>
+      <div class="grid-2" id="relatedGrid"></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">HRIDOY MELA</div>
+        <p class="footer-sub">Your ultimate destination for movies and TV shows</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#movies" onclick="openArchive('movie', 'All Movies')">Movies</a></li>
+          <li><a href="#series" onclick="openArchive('series', 'TV Series')">TV Series</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#help" onclick="openReqModal()">Help Center</a></li>
+          <li><a href="#contact" onclick="openReqModal()">Contact Us</a></li>
+          <li><a href="#privacy" onclick="alert('HRIDOY MELA - Demo Frontend Template')">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-copy">&copy; 2026 HRIDOY MELA. All rights reserved.</div>
+  </footer>
+
+  <!-- FLOATING CONTINUE WATCHING -->
+  <div class="cw-popup" id="cwPopup">
+    <img class="cw-thumb" id="cwThumb" src="" alt="Poster" />
+    <div class="cw-info">
+      <div class="cw-live"><span class="dot-green"></span> Watching Now &bull; Just now</div>
+      <div class="cw-name" id="cwName">Drones</div>
+      <button class="cw-watch" id="cwWatchBtn">▶ Watch Now</button>
+    </div>
+    <button style="font-size:20px;color:#94a3b8;padding:4px;" onclick="toggleCwPopup(false)">&times;</button>
+  </div>
+
+  <button class="cw-pill" onclick="toggleCwPopup()">
+    <span class="brand-icon" style="width:24px;height:24px;">
+      <svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"/></svg>
+    </span>
+    <span>Continue Watching</span>
+    <span class="cw-count">1</span>
+  </button>
+
+  <!-- SCROLL TO TOP -->
+  <button class="scroll-top" onclick="window.scrollTo({top:0, behavior:'smooth'})" aria-label="Scroll to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6">
+      <polyline points="18 15 12 9 6 15"/>
+    </svg>
+  </button>
+
+  <!-- REQUEST MOVIE MODAL -->
+  <div class="modal" id="reqModal">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3>Request a Movie / Series</h3>
+        <button style="font-size:24px;color:#94a3b8;" onclick="closeReqModal()">&times;</button>
+      </div>
+      <form onsubmit="submitRequest(event)">
+        <input type="text" id="reqName" placeholder="Movie or Series Name..." required />
+        <input type="text" id="reqYear" placeholder="Release Year (e.g. 2026)" />
+        <textarea rows="3" placeholder="Any extra note..."></textarea>
+        <button type="submit" class="btn-red-pill" style="width:100%;">Submit Request</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // =====================================================================
+    // এখান থেকে আপনি নিজের মুভি/সিরিজের নাম, পোস্টার URL এবং ভিডিও MP4 লিংক পরিবর্তন করতে পারবেন
+    // =====================================================================
+    const DEMO_VIDEO = "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4";
+
+    function escXml(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function makePoster(title, sub, c1, c2) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="600" viewBox="0 0 400 600">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${c1}"/>
+            <stop offset="100%" stop-color="${c2}"/>
+          </linearGradient>
+          <radialGradient id="r" cx="50%" cy="30%" r="60%">
+            <stop offset="0%" stop-color="rgba(255,255,255,0.25)"/>
+            <stop offset="100%" stop-color="rgba(0,0,0,0.75)"/>
+          </radialGradient>
+        </defs>
+        <rect width="400" height="600" fill="url(#g)"/>
+        <rect width="400" height="600" fill="url(#r)"/>
+        <circle cx="200" cy="210" r="78" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>
+        <polygon points="184,182 184,238 232,210" fill="rgba(255,255,255,0.85)"/>
+        <text x="200" y="370" font-family="Arial,sans-serif" font-size="28" font-weight="800" fill="#ffffff" text-anchor="middle">${escXml(title)}</text>
+        <text x="200" y="408" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="3" fill="#e50914" text-anchor="middle">${escXml(sub)}</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    const catalog = [
+      {
+        id: 1,
+        title: "Drones",
+        type: "movie",
+        featured: true,
+        hot: true,
+        year: "2026",
+        rating: "8.2",
+        views: 142,
+        size: "1.85 GB",
+        genres: ["Action", "Adventure"],
+        desc: "An elite mystic warrior confronts an ancient shadow empire using forgotten celestial power.",
+        poster: makePoster("DRONES", "HRIDOY MELA", "#5b1912", "#111827"),
+        videoUrl: DEMO_VIDEO
+      },
+      {
+        id: 2,
+        title: "Haiku",
+        type: "movie",
+        featured: true,
+        hot: false,
+        year: "2026",
+        rating: "8.0",
+        views: 94,
+        size: "1.40 GB",
+        genres: ["Drama", "Adventure"],
+        desc: "A heartwarming road journey across scenic coastal highways with unexpected companionship.",
+        poster: makePoster("HAIKU", "FEATURED", "#9a4f2b", "#1e293b"),
+        videoUrl: DEMO_VIDEO
+      },
+      {
+        id: 3,
+        title: "The Money Maker",
+        type: "movie",
+        featured: true,
+        hot: false,
+        year: "2026",
+        rating: "7.0",
+        views: 37,
+        size: "1.65 GB",
+        genres: ["Crime", "Drama"],
+        desc: "A brilliant engineer relocates abroad only to get entangled in high-stakes financial intrigue.",
+        poster: makePoster("MONEY MAKER", "CRIME DRAMA", "#334155", "#090c14"),
+        videoUrl: DEMO_VIDEO
+      },
+      {
+        id: 4,
+        title: "Party Animals",
+        type: "movie",
+        featured: false,
+        hot: true,
+        year: "2026",
+        rating: "7.4",
+        views: 87,
+        size: "1.25 GB",
+        genres: ["Action", "Animation"],
+        desc: "Three chaotic friends turn an ordinary weekend celebration into an unforgettable adventure.",
+        poster: makePoster("PARTY ANIMALS", "COMEDY", "#6d28d9", "#0f172a"),
+        videoUrl: DEMO_VIDEO
+      },
+      {
+        id: 5,
+        title: "Perfect Liars",
+        type: "movie",
+        featured: true,
+        hot: false,
+        year: "2026",
+        rating: "7.9",
+        views: 81,
+        size: "2.55 GB",
+        genres: ["Crime", "Drama"],
+        desc: "A hidden mission at an exclusive university spirals into a dangerous web of secrets and lies.",
+        poster: makePoster("PERFECT LIARS", "THRILLER", "#7f1d1d", "#090c14"),
+        videoUrl: DEMO_VIDEO
+      },
+      {
+        id: 6,
+        title: "Show Time",
+        type: "movie",
+        featured: false,
+        hot: false,
+        year: "2025",
+        rating: "7.2",
+        views: 64,
+        size: "1.10 GB",
+        genres: ["Drama", "Action"],
+        desc: "Behind the curtains of a bustling theatre, everyone hides a story waiting to be revealed.",
+        poster: makePoster("SHOW TIME", "DRAMA", "#1e3a8a", "#0f172a"),
+        videoUrl: DEMO_VIDEO
+      },
+      {
+        id: 7,
+        title: "The Dark Heaven",
+        type: "movie",
+        featured: false,
+        hot: true,
+        year: "2025",
+        rating: "8.4",
+        views: 215,
+        size: "2.10 GB",
+        genres: ["Action", "Crime"],
+        desc: "A fearless officer stands alone against an underworld syndicate rising from the ashes.",
+        poster: makePoster("DARK HEAVEN", "ACTION", "#991b1b", "#1c1917"),
+        videoUrl: DEMO_VIDEO
+      },
+      {
+        id: 8,
+        title: "Horizon Odyssey",
+        type: "movie",
+        featured: false,
+        hot: false,
+        year: "2026",
+        rating: "8.1",
+        views: 112,
+        size: "1.95 GB",
+        genres: ["Adventure", "Animation"],
+        desc: "Explorers sail beyond uncharted islands in search of a mythical realm of crystal skies.",
+        poster: makePoster("HORIZON", "ADVENTURE", "#0369a1", "#0f172a"),
+        videoUrl: DEMO_VIDEO
+      },
+      {
+        id: 9,
+        title: "Dhindora",
+        type: "series",
+        seasons: "1 Seasons",
+        hot: true,
+        year: "2025",
+        rating: "8.8",
+        views: 212,
+        size: "3.20 GB",
+        genres: ["Drama", "Adventure"],
+        desc: "A hilarious chain of events unfolds when an ordinary family wins an extraordinary prize.",
+        poster: makePoster("DHINDORA", "WEB SERIES", "#0284c7", "#0f172a"),
+        videoUrl: DEMO_VIDEO
+      },
+      {
+        id: 10,
+        title: "Business Proposal",
+        type: "series",
+        seasons: "1 Seasons",
+        hot: true,
+        year: "2025",
+        rating: "8.5",
+        views: 184,
+        size: "4.10 GB",
+        genres: ["Drama"],
+        desc: "In disguise on a blind date for her friend, Ha-ri discovers her match is her own CEO.",
+        poster: makePoster("BUSINESS PROPOSAL", "SERIES", "#be185d", "#1e1b4b"),
+        videoUrl: DEMO_VIDEO
+      },
+      {
+        id: 11,
+        title: "Part-Timers",
+        type: "series",
+        seasons: "1 Seasons",
+        hot: false,
+        year: "2026",
+        rating: "9.0",
+        views: 129,
+        size: "2.80 GB",
+        genres: ["Crime", "Drama"],
+        desc: "Two roommates from totally different worlds juggle late-night gigs and big dreams.",
+        poster: makePoster("PART-TIMERS", "SERIES", "#0f766e", "#090c14"),
+        videoUrl: DEMO_VIDEO
+      },
+      {
+        id: 12,
+        title: "Tunnel to Summer",
+        type: "movie",
+        featured: false,
+        hot: false,
+        year: "2025",
+        rating: "8.6",
+        views: 176,
+        size: "1.35 GB",
+        genres: ["Animation", "Adventure"],
+        desc: "Legend says whoever steps inside the mysterious tunnel can reclaim anything they lost.",
+        poster: makePoster("TUNNEL SUMMER", "ANIMATION", "#1d4ed8", "#0f172a"),
+        videoUrl: DEMO_VIDEO
+      }
+    ];
+
+    // ================= HERO SLIDER =================
+    const featuredItems = catalog.filter(i => i.featured);
+    let heroIdx = 0;
+
+    function renderHero() {
+      const item = featuredItems[heroIdx];
+      document.getElementById("heroBg").src = item.poster;
+      document.getElementById("heroTitle").textContent = item.title;
+      document.getElementById("heroRating").textContent = item.rating;
+      document.getElementById("heroYear").textContent = item.year;
+
+      document.getElementById("heroPlayBtn").onclick = () => openWatch(item.id);
+      document.getElementById("heroInfoBtn").onclick = () => openWatch(item.id);
+
+      const dotsWrap = document.getElementById("heroDots");
+      dotsWrap.innerHTML = featuredItems.map((_, idx) =>
+        `<button class="hero-dot ${idx === heroIdx ? "active" : ""}" onclick="setHero(${idx})" aria-label="Slide ${idx+1}"></button>`
+      ).join("");
+    }
+
+    function setHero(i) {
+      heroIdx = i;
+      renderHero();
+    }
+
+    setInterval(() => {
+      heroIdx = (heroIdx + 1) % featuredItems.length;
+      renderHero();
+    }, 5000);
+
+    // ================= CARD TEMPLATE =================
+    function buildCard(item, extraClass = "") {
+      const footRight = item.type === "series" ? (item.seasons || "1 Seasons") : item.year;
+      return `
+        <article class="card ${extraClass}" onclick="openWatch(${item.id})">
+          <div class="poster-box">
+            <img src="${item.poster}" alt="${item.title}" loading="lazy" />
+            <span class="views-pill"><span class="star">👁</span> ${item.views}</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title">${item.title}</div>
+            <div class="card-desc">${item.desc}</div>
+            <div class="card-foot">
+              <span class="rating"><span class="star">★</span> ${item.rating}</span>
+              <span>${footRight}</span>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderHomeSections() {
+      const movies = catalog.filter(i => i.type === "movie").slice(0, 6);
+      const series = catalog.filter(i => i.type === "series").slice(0, 4);
+
+      document.getElementById("latestMoviesGrid").innerHTML = movies.map(m => buildCard(m)).join("");
+      document.getElementById("latestSeriesGrid").innerHTML = series.map(s => buildCard(s)).join("");
+
+      // Most Watched
+      const topRanked = [...catalog].sort((a, b) => b.views - a.views).slice(0, 6);
+      document.getElementById("mostWatchedRow").innerHTML = topRanked.map((item, idx) => `
+        <div class="rank-card" onclick="openWatch(${item.id})">
+          <div class="rank-poster">
+            <img src="${item.poster}" alt="${item.title}" />
+            <span class="hot-badge">🔥 Hot</span>
+            <span class="type-badge">${item.type === "series" ? "SERIES" : "MOVIE"}</span>
+          </div>
+          <div class="rank-num">${idx + 1}</div>
+        </div>
+      `).join("");
+
+      // Genre Carousels
+      const genreList = ["Action", "Crime", "Adventure", "Animation"];
+      document.getElementById("genreSections").innerHTML = genreList.map((g, idx) => {
+        const items = catalog.filter(i => i.genres.includes(g));
+        const rowId = `genreRow_${idx}`;
+        return `
+          <section class="section-block" id="${g.toLowerCase()}">
+            <div class="genre-head">
+              <div class="genre-title">🏷 ${g}</div>
+              <button class="view-all-outline" onclick="openArchive('genre', '${g}')">View All →</button>
+            </div>
+            <div class="carousel-wrap">
+              <button class="arrow-btn arrow-left" onclick="scrollRow('${rowId}', -220)">‹</button>
+              <div class="h-scroll" id="${rowId}">
+                ${items.map(it => buildCard(it, "genre-card")).join("")}
+              </div>
+              <button class="arrow-btn arrow-right" onclick="scrollRow('${rowId}', 220)">›</button>
+            </div>
+            <div class="red-track"><div class="red-track-fill"></div></div>
+          </section>
+        `;
+      }).join("");
+    }
+
+    function scrollRow(id, amount) {
+      document.getElementById(id).scrollBy({ left: amount, behavior: "smooth" });
+    }
+
+    // ================= NAVIGATION / VIEWS =================
+    function showView(viewId) {
+      document.getElementById("homeView").style.display = viewId === "homeView" ? "block" : "none";
+      document.getElementById("archiveView").style.display = viewId === "archiveView" ? "block" : "none";
+      document.getElementById("watchView").style.display = viewId === "watchView" ? "block" : "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goHome(e) {
+      if (e) e.preventDefault();
+      document.getElementById("videoPlayer").pause();
+      showView("homeView");
+    }
+
+    function openArchive(mode, label) {
+      let filtered = catalog;
+      if (mode === "movie") filtered = catalog.filter(i => i.type === "movie");
+      else if (mode === "series") filtered = catalog.filter(i => i.type === "series");
+      else if (mode === "genre") filtered = catalog.filter(i => i.genres.includes(label));
+      else if (mode === "search") {
+        const q = label.toLowerCase();
+        filtered = catalog.filter(i => i.title.toLowerCase().includes(q) || i.genres.join(" ").toLowerCase().includes(q));
+        label = `Search: "${label}"`;
+      }
+
+      document.getElementById("archiveTitle").textContent = label;
+      document.getElementById("archiveGrid").innerHTML = filtered.length
+        ? filtered.map(i => buildCard(i)).join("")
+        : `<p style="color:#94a3b8;grid-column:1/-1;text-align:center;">No results found.</p>`;
+
+      showView("archiveView");
+    }
+
+    function handleSearch(e) {
+      e.preventDefault();
+      const q = document.getElementById("searchInput").value.trim();
+      if (!q) return;
+      openArchive("search", q);
+    }
+
+    function focusSearch() {
+      goHome();
+      setTimeout(() => document.getElementById("searchInput").focus(), 200);
+    }
+
+    // ================= WATCH PAGE =================
+    function openWatch(id) {
+      const item = catalog.find(i => i.id === id);
+      if (!item) return;
+
+      item.views += 1;
+      saveContinueWatching(item);
+
+      const player = document.getElementById("videoPlayer");
+      document.getElementById("videoSource").src = item.videoUrl;
+      player.poster = item.poster;
+      player.load();
+
+      document.getElementById("watchTitle").textContent = item.title;
+      document.getElementById("watchRating").textContent = `${item.rating}/10`;
+      document.getElementById("watchViews").textContent = `${item.views} views`;
+      document.getElementById("watchYear").textContent = item.year;
+      document.getElementById("watchGenres").textContent = item.genres.join(", ");
+      document.getElementById("watchDesc").textContent = item.desc;
+      document.getElementById("downloadBtn").href = item.videoUrl;
+      document.getElementById("fileSizeText").textContent = `size: ${item.size}`;
+
+      const related = catalog.filter(i => i.id !== item.id).slice(0, 4);
+      document.getElementById("relatedGrid").innerHTML = related.map(r => buildCard(r)).join("");
+
+      showView("watchView");
+    }
+
+    // ================= CONTINUE WATCHING =================
+    function saveContinueWatching(item) {
+      localStorage.setItem("hridoy_mela_cw", JSON.stringify(item.id));
+      updateCwUI(item);
+    }
+
+    function updateCwUI(item) {
+      document.getElementById("cwThumb").src = item.poster;
+      document.getElementById("cwName").textContent = item.title;
+      document.getElementById("cwWatchBtn").onclick = () => {
+        toggleCwPopup(false);
+        openWatch(item.id);
+      };
+    }
+
+    function toggleCwPopup(force) {
+      const el = document.getElementById("cwPopup");
+      if (typeof force === "boolean") el.classList.toggle("show", force);
+      else el.classList.toggle("show");
+    }
+
+    // ================= DRAWER & MODAL =================
+    function toggleDrawer(open) {
+      document.getElementById("mobileDrawer").classList.toggle("open", open);
+    }
+
+    function openReqModal() {
+      document.getElementById("reqModal").classList.add("open");
+    }
+
+    function closeReqModal() {
+      document.getElementById("reqModal").classList.remove("open");
+    }
+
+    function submitRequest(e) {
+      e.preventDefault();
+      const name = document.getElementById("reqName").value;
+      alert(`Thank you! Your request for "${name}" has been received by HRIDOY MELA.`);
+      e.target.reset();
+      closeReqModal();
+    }
+
+    // ================= INIT =================
+    renderHero();
+    renderHomeSections();
+
+    const savedId = Number(localStorage.getItem("hridoy_mela_cw")) || 1;
+    const cwItem = catalog.find(i => i.id === savedId) || catalog[0];
+    updateCwUI(cwItem);
+  </script>
+</body>
+</html>
