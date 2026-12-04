@@ -95,18 +95,211 @@
     .red-track { height: 3px; background: rgba(255,255,255,0.08); border-radius: 4px; margin-top: 4px; }
     .red-track-fill { width: 35%; height: 100%; background: var(--red); border-radius: 4px; }
 
+    /* ================= WATCH & SYNOPSIS VIEW ================= */
     #watchView, #archiveView { display: none; padding-bottom: 40px; }
     .back-bar { max-width: 1100px; margin: 14px auto 10px; padding: 0 18px; }
     .back-btn { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: var(--bg-card); border: 1px solid var(--border); }
     .player-shell, .watch-details { max-width: 1100px; margin: 0 auto 22px; padding: 0 18px; }
     .video-box { width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 16px; overflow: hidden; border: 1px solid var(--border); }
     .video-box video { width: 100%; height: 100%; display: block; }
-    .watch-title { font-size: 28px; font-weight: 800; margin-bottom: 16px; }
-    .meta-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
-    .meta-pill { display: inline-flex; align-items: center; gap: 7px; padding: 8px 16px; border-radius: 999px; background: var(--bg-card); border: 1px solid var(--border); font-size: 14px; font-weight: 700; }
+    .watch-title { font-size: 28px; font-weight: 800; margin-bottom: 14px; }
+    .meta-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+    .meta-pill { display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 999px; background: var(--bg-card); border: 1px solid var(--border); font-size: 13.5px; font-weight: 700; }
     .meta-pill.red-border { border-color: #991b1b; }
-    .overview-box p { color: #cbd5e1; font-size: 15px; line-height: 1.65; margin: 8px 0 26px; }
-    .download-card { background: #121726; border: 1px solid var(--border); border-radius: 16px; padding: 24px 20px; margin-bottom: 36px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+
+    /* Detail Tabs (Info / Cast / Links) */
+    .detail-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      padding: 14px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .d-tab {
+      background: #1b202d;
+      color: #e2e8f0;
+      padding: 11px 14px;
+      border-radius: 6px;
+      font-size: 14.5px;
+      font-weight: 700;
+      text-align: center;
+      transition: 0.2s;
+    }
+    .d-tab.active {
+      background: var(--red);
+      color: #fff;
+      box-shadow: 0 4px 16px var(--red-glow);
+    }
+
+    /* Social & Guide Buttons */
+    .community-box {
+      padding: 12px 0 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .social-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      width: 100%;
+      max-width: 520px;
+    }
+    .social-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+    }
+    .social-btn.fb { background: #111827; color: #93c5fd; border-color: #1d4ed8; }
+    .social-btn.tg { background: #29a9eb; color: #fff; border-color: #29a9eb; }
+    .guide-btn {
+      background: var(--red);
+      color: #fff;
+      padding: 11px 22px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 4px 14px var(--red-glow);
+    }
+
+    /* Synopsis & Scene Gallery */
+    .synopsis-card {
+      background: #10141f;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 16px;
+      margin-bottom: 22px;
+    }
+    .syn-heading {
+      font-size: 20px;
+      font-weight: 800;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .syn-text {
+      color: #cbd5e1;
+      font-size: 14.5px;
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+    .scene-slider {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #07090f;
+      border: 1px solid var(--border);
+    }
+    .scene-slider img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .scene-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(0,0,0,0.65);
+      color: #fff;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .scene-nav.left { left: 8px; }
+    .scene-nav.right { right: 8px; }
+    .scene-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .s-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #475569;
+      transition: 0.25s;
+    }
+    .s-dot.active {
+      width: 24px;
+      background: #ffffff;
+    }
+
+    /* Links Download Table */
+    .links-card {
+      background: #10141f;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 16px;
+      margin-bottom: 34px;
+    }
+    .links-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .links-top h3 { font-size: 20px; font-weight: 700; color: #cbd5e1; }
+    .dl-pill-sm {
+      background: var(--red);
+      color: #fff;
+      padding: 5px 14px;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .links-table-head, .links-table-row {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr 0.9fr;
+      gap: 8px;
+      align-items: center;
+      padding: 10px 6px;
+      font-size: 13px;
+    }
+    .links-table-head {
+      font-weight: 700;
+      color: #ffffff;
+      border-bottom: 1px solid var(--border);
+    }
+    .links-table-row {
+      color: #cbd5e1;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .opt-dl-btn {
+      background: #1f2937;
+      border: 1px solid #374151;
+      color: #fff;
+      padding: 6px 10px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      width: fit-content;
+    }
+    .opt-dl-btn:hover { background: var(--red); border-color: var(--red); }
 
     .cw-pill { position: fixed; bottom: 20px; left: 16px; z-index: 900; background: rgba(15,20,32,0.94); border: 1px solid #7f1d1d; border-radius: 999px; padding: 7px 14px 7px 8px; display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; }
     .cw-count { background: var(--red); width: 20px; height: 20px; border-radius: 50%; font-size: 11px; display: inline-flex; align-items: center; justify-content: center; }
@@ -128,6 +321,7 @@
       .hero { min-height: 540px; } .hero-title { font-size: 46px; }
       .grid-2 { grid-template-columns: repeat(4, 1fr); gap: 18px; }
       .genre-card { flex: 0 0 195px; } .rank-card { flex: 0 0 175px; }
+      .detail-tabs { grid-template-columns: repeat(3, 1fr); }
       .footer-inner { grid-template-columns: 2fr 1fr 1fr; } .footer-copy { text-align: left; }
     }
     @media (min-width: 1024px) {
@@ -243,6 +437,7 @@
   <section id="watchView">
     <div class="back-bar"><button class="back-btn" onclick="goHome()">← Back to Home</button></div>
     <div class="player-shell"><div class="video-box"><video id="videoPlayer" controls playsinline><source id="videoSource" src="" type="video/mp4" /></video></div></div>
+
     <div class="watch-details">
       <h1 class="watch-title" id="watchTitle">Title</h1>
       <div class="meta-pills">
@@ -251,14 +446,65 @@
         <span class="meta-pill">📅 <span id="watchYear">2026</span></span>
         <span class="meta-pill">🏷 <span id="watchGenres">Action</span></span>
       </div>
-      <div class="overview-box"><h3>Overview</h3><p id="watchDesc"></p></div>
-      <div class="download-card">
-        <div style="display:flex;align-items:center;gap:16px;">
-          <a href="#" id="downloadBtn" class="btn-red-pill" download>⬇ Download Video</a>
-          <span style="color:var(--muted);font-weight:600;">File</span>
-        </div>
-        <div style="color:var(--muted);font-size:14px;" id="fileSizeText">size: 1.50 GB</div>
+
+      <!-- Info / Cast / Links Tabs -->
+      <div class="detail-tabs">
+        <button class="d-tab active" onclick="switchDetailTab('info', this)">Info</button>
+        <button class="d-tab" onclick="switchDetailTab('cast', this)">Cast</button>
+        <button class="d-tab" onclick="switchDetailTab('links', this)">Links</button>
       </div>
+
+      <!-- Community & Guide Buttons -->
+      <div class="community-box">
+        <div class="social-row">
+          <a href="#" class="social-btn fb" onclick="event.preventDefault(); alert('আপনার Facebook পেজ লিংক এখানে বসাতে পারেন!');">
+            <strong>f</strong> Find us on Facebook
+          </a>
+          <a href="#" class="social-btn tg" onclick="event.preventDefault(); alert('আপনার Telegram চ্যানেল লিংক এখানে বসাতে পারেন!');">
+            ✈ Join our Telegram
+          </a>
+        </div>
+        <button class="guide-btn" onclick="alert('ডাউনলোড করার জন্য নিচের Links সেকশন থেকে Download বাটনে ক্লিক করুন।')">How To Download From HRIDOY MELA</button>
+      </div>
+
+      <!-- Synopsis & Scene Gallery -->
+      <div id="tabPanel-info" class="synopsis-card">
+        <h3 class="syn-heading">Synopsis</h3>
+        <p id="watchDesc" class="syn-text"></p>
+        <div class="scene-slider">
+          <img id="sceneImg" src="" alt="Movie Scene" />
+          <button class="scene-nav left" onclick="moveScene(-1)">‹</button>
+          <button class="scene-nav right" onclick="moveScene(1)">›</button>
+        </div>
+        <div class="scene-dots" id="sceneDots"></div>
+      </div>
+
+      <!-- Cast Panel -->
+      <div id="tabPanel-cast" class="synopsis-card" style="display:none;">
+        <h3 class="syn-heading">Cast & Info</h3>
+        <p id="watchCast" class="syn-text">Director & Main Cast details will appear here.</p>
+      </div>
+
+      <!-- Links Download Table -->
+      <div id="linksSection" class="links-card">
+        <div class="links-top">
+          <h3>Links</h3>
+          <span class="dl-pill-sm">Download</span>
+        </div>
+        <div class="links-table-head">
+          <span>Options</span>
+          <span>Quality</span>
+          <span>Language</span>
+          <span>Size</span>
+        </div>
+        <div class="links-table-row">
+          <a href="#" id="downloadBtn" class="opt-dl-btn" download>⬇ Download</a>
+          <span id="linkQuality">1080p HD</span>
+          <span id="linkLang">Original</span>
+          <span id="fileSizeText">1.50 GB</span>
+        </div>
+      </div>
+
       <h2 style="font-size:22px;font-weight:800;margin-bottom:16px;">Related Movies</h2>
       <div class="grid-2" id="relatedGrid"></div>
     </div>
@@ -333,6 +579,10 @@
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="600" viewBox="0 0 400 600"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="400" height="600" fill="url(#g)"/><circle cx="200" cy="210" r="76" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.2)" stroke-width="2"/><polygon points="184,182 184,238 232,210" fill="rgba(255,255,255,0.85)"/><text x="200" y="370" font-family="Arial" font-size="26" font-weight="800" fill="#fff" text-anchor="middle">${esc(title)}</text><text x="200" y="405" font-family="Arial" font-size="13" font-weight="700" letter-spacing="3" fill="#e50914" text-anchor="middle">${esc(sub)}</text></svg>`;
       return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
     }
+    function makeScene(title, label, c1, c2) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="800" height="450" fill="url(#g)"/><text x="400" y="215" font-family="Arial" font-size="34" font-weight="800" fill="#fff" text-anchor="middle">${esc(title)}</text><text x="400" y="255" font-family="Arial" font-size="16" font-weight="700" letter-spacing="4" fill="#e50914" text-anchor="middle">${esc(label)}</text></svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
 
     let catalog = [
       { id: 1, title: "Drones", type: "movie", featured: true, hot: true, year: "2026", rating: "8.2", views: 142, size: "1.85 GB", genres: ["Action", "Adventure"], overview: "An elite mystic warrior confronts an ancient shadow empire.", poster: makePoster("DRONES"), video_url: DEMO_VIDEO },
@@ -340,6 +590,7 @@
     ];
 
     let heroIdx = 0, heroTimer;
+    let sceneSlides = [], sceneIdx = 0;
 
     async function loadFromSupabase() {
       const { data, error } = await db.from("movies").select("*").order("id", { ascending: false });
@@ -453,6 +704,41 @@
     function handleSearch(e) { e.preventDefault(); const q = document.getElementById("searchInput").value.trim(); if (q) openArchive("search", q); }
     function focusSearch() { goHome(); setTimeout(() => document.getElementById("searchInput").focus(), 200); }
 
+    /* ========== WATCH PAGE & SYNOPSIS LOGIC ========== */
+    function switchDetailTab(tab, btn) {
+      document.querySelectorAll(".d-tab").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      const infoEl = document.getElementById("tabPanel-info");
+      const castEl = document.getElementById("tabPanel-cast");
+      const linksEl = document.getElementById("linksSection");
+
+      if (tab === "info") {
+        infoEl.style.display = "block";
+        castEl.style.display = "none";
+      } else if (tab === "cast") {
+        infoEl.style.display = "none";
+        castEl.style.display = "block";
+      } else if (tab === "links") {
+        infoEl.style.display = "block";
+        castEl.style.display = "none";
+        linksEl.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    function renderScene() {
+      if (!sceneSlides.length) return;
+      document.getElementById("sceneImg").src = sceneSlides[sceneIdx];
+      document.getElementById("sceneDots").innerHTML = sceneSlides.map((_, i) =>
+        `<button class="s-dot ${i === sceneIdx ? "active" : ""}" onclick="sceneIdx=${i};renderScene()"></button>`
+      ).join("");
+    }
+
+    function moveScene(step) {
+      sceneIdx = (sceneIdx + step + sceneSlides.length) % sceneSlides.length;
+      renderScene();
+    }
+
     async function openWatch(id) {
       const item = catalog.find(i => i.id === id);
       if (!item) return;
@@ -472,9 +758,26 @@
       document.getElementById("watchViews").textContent = `${item.views} views`;
       document.getElementById("watchYear").textContent = item.year;
       document.getElementById("watchGenres").textContent = (item.genres || []).join(", ");
-      document.getElementById("watchDesc").textContent = item.overview;
+      document.getElementById("watchDesc").textContent = item.overview || "No synopsis added yet.";
+      document.getElementById("watchCast").textContent = item.cast_info || `${item.title} (${item.year}) • Genres: ${(item.genres || []).join(", ")}`;
+
       document.getElementById("downloadBtn").href = item.video_url;
-      document.getElementById("fileSizeText").textContent = `size: ${item.size || "1.50 GB"}`;
+      document.getElementById("linkQuality").textContent = item.quality || "1080p HD";
+      document.getElementById("linkLang").textContent = item.language || "Original";
+      document.getElementById("fileSizeText").textContent = item.size || "1.50 GB";
+
+      // Synopsis Scene Slider Setup
+      sceneSlides = (Array.isArray(item.screenshots) && item.screenshots.length)
+        ? item.screenshots
+        : [
+            item.poster,
+            makeScene(item.title, "SCENE PREVIEW 1", "#1e293b", "#090c14"),
+            makeScene(item.title, "SCENE PREVIEW 2", "#4c1d24", "#090c14"),
+            makeScene(item.title, "HRIDOY MELA HD", "#0f172a", "#1e1b4b")
+          ];
+      sceneIdx = 0;
+      renderScene();
+      switchDetailTab("info", document.querySelector(".d-tab"));
 
       document.getElementById("relatedGrid").innerHTML = catalog.filter(i => i.id !== id).slice(0, 4).map(r => buildCard(r)).join("");
       showView("watchView");
