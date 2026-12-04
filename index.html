@@ -107,199 +107,84 @@
     .meta-pill { display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 999px; background: var(--bg-card); border: 1px solid var(--border); font-size: 13.5px; font-weight: 700; }
     .meta-pill.red-border { border-color: #991b1b; }
 
-    /* Detail Tabs (Info / Cast / Links) */
-    .detail-tabs {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      padding: 14px 0;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 16px;
-    }
-    .d-tab {
-      background: #1b202d;
-      color: #e2e8f0;
-      padding: 11px 14px;
-      border-radius: 6px;
-      font-size: 14.5px;
-      font-weight: 700;
-      text-align: center;
-      transition: 0.2s;
-    }
-    .d-tab.active {
-      background: var(--red);
-      color: #fff;
-      box-shadow: 0 4px 16px var(--red-glow);
-    }
+    .detail-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 14px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+    .d-tab { background: #1b202d; color: #e2e8f0; padding: 11px 14px; border-radius: 6px; font-size: 14.5px; font-weight: 700; text-align: center; transition: 0.2s; }
+    .d-tab.active { background: var(--red); color: #fff; box-shadow: 0 4px 16px var(--red-glow); }
 
-    /* Social & Guide Buttons */
-    .community-box {
-      padding: 12px 0 18px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-    }
-    .social-row {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      width: 100%;
-      max-width: 520px;
-    }
-    .social-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px 12px;
-      border-radius: 6px;
-      font-size: 12.5px;
-      font-weight: 700;
-      border: 1px solid var(--border);
-    }
+    .community-box { padding: 12px 0 18px; border-bottom: 1px solid var(--border); margin-bottom: 20px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .social-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; width: 100%; max-width: 520px; }
+    .social-btn { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 12px; border-radius: 6px; font-size: 12.5px; font-weight: 700; border: 1px solid var(--border); }
     .social-btn.fb { background: #111827; color: #93c5fd; border-color: #1d4ed8; }
     .social-btn.tg { background: #29a9eb; color: #fff; border-color: #29a9eb; }
-    .guide-btn {
-      background: var(--red);
-      color: #fff;
-      padding: 11px 22px;
-      border-radius: 6px;
-      font-size: 13.5px;
-      font-weight: 700;
-      box-shadow: 0 4px 14px var(--red-glow);
-    }
+    .guide-btn { background: var(--red); color: #fff; padding: 11px 22px; border-radius: 6px; font-size: 13.5px; font-weight: 700; box-shadow: 0 4px 14px var(--red-glow); }
 
-    /* Synopsis & Scene Gallery */
-    .synopsis-card {
-      background: #10141f;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px 16px;
-      margin-bottom: 22px;
-    }
-    .syn-heading {
-      font-size: 20px;
-      font-weight: 800;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 14px;
-    }
-    .syn-text {
-      color: #cbd5e1;
-      font-size: 14.5px;
-      line-height: 1.65;
-      margin-bottom: 16px;
-    }
-    .scene-slider {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border-radius: 8px;
-      overflow: hidden;
-      background: #07090f;
-      border: 1px solid var(--border);
-    }
-    .scene-slider img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .scene-nav {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: rgba(0,0,0,0.65);
-      color: #fff;
-      font-size: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+    .synopsis-card { background: #10141f; border: 1px solid var(--border); border-radius: 12px; padding: 20px 16px; margin-bottom: 22px; }
+    .syn-heading { font-size: 20px; font-weight: 800; padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
+    .syn-text { color: #cbd5e1; font-size: 14.5px; line-height: 1.65; margin-bottom: 16px; }
+    .scene-slider { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #07090f; border: 1px solid var(--border); }
+    .scene-slider img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .scene-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border-radius: 50%; background: rgba(0,0,0,0.65); color: #fff; font-size: 20px; display: flex; align-items: center; justify-content: center; }
     .scene-nav.left { left: 8px; }
     .scene-nav.right { right: 8px; }
-    .scene-dots {
+    .scene-dots { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 14px; }
+    .s-dot { width: 8px; height: 8px; border-radius: 999px; background: #475569; transition: 0.25s; }
+    .s-dot.active { width: 24px; background: #ffffff; }
+
+    /* ================= FILE INFO & MULTI-MIRROR DOWNLOAD BOX ================= */
+    .mirror-card {
+      background: #141926;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 18px 24px;
+      margin-bottom: 34px;
+    }
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 13px 4px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 14.5px;
+    }
+    .spec-label { color: #94a3b8; font-weight: 500; }
+    .spec-val { color: #ffffff; font-weight: 700; text-align: right; line-height: 1.4; }
+    .dl-note {
+      text-align: center;
+      font-style: italic;
+      color: #94a3b8;
+      font-size: 13.5px;
+      line-height: 1.55;
+      margin: 18px 0;
+      padding: 0 8px;
+    }
+    .mirror-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+    .mirror-btn {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      margin-top: 14px;
+      gap: 9px;
+      transition: transform 0.15s, opacity 0.2s;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
     }
-    .s-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      background: #475569;
-      transition: 0.25s;
-    }
-    .s-dot.active {
-      width: 24px;
-      background: #ffffff;
-    }
-
-    /* Links Download Table */
-    .links-card {
-      background: #10141f;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px 16px;
-      margin-bottom: 34px;
-    }
-    .links-top {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 14px;
-    }
-    .links-top h3 { font-size: 20px; font-weight: 700; color: #cbd5e1; }
-    .dl-pill-sm {
-      background: var(--red);
-      color: #fff;
-      padding: 5px 14px;
-      border-radius: 5px;
-      font-size: 13px;
-      font-weight: 700;
-    }
-    .links-table-head, .links-table-row {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr 1fr 0.9fr;
-      gap: 8px;
-      align-items: center;
-      padding: 10px 6px;
-      font-size: 13px;
-    }
-    .links-table-head {
-      font-weight: 700;
-      color: #ffffff;
-      border-bottom: 1px solid var(--border);
-    }
-    .links-table-row {
-      color: #cbd5e1;
-      border-bottom: 1px solid rgba(255,255,255,0.04);
-    }
-    .opt-dl-btn {
-      background: #1f2937;
-      border: 1px solid #374151;
-      color: #fff;
-      padding: 6px 10px;
-      border-radius: 5px;
-      font-size: 12px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      width: fit-content;
-    }
-    .opt-dl-btn:hover { background: var(--red); border-color: var(--red); }
+    .mirror-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    .m-blue { background: #3b82f6; }
+    .m-red { background: #dc2626; }
+    .m-orange { background: #ea580c; }
+    .m-green { background: #16a34a; }
+    .m-purple { background: #9333ea; }
+    .m-cyan { background: #0891b2; }
 
     .cw-pill { position: fixed; bottom: 20px; left: 16px; z-index: 900; background: rgba(15,20,32,0.94); border: 1px solid #7f1d1d; border-radius: 999px; padding: 7px 14px 7px 8px; display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; }
     .cw-count { background: var(--red); width: 20px; height: 20px; border-radius: 50%; font-size: 11px; display: inline-flex; align-items: center; justify-content: center; }
@@ -464,7 +349,7 @@
             ✈ Join our Telegram
           </a>
         </div>
-        <button class="guide-btn" onclick="alert('ডাউনলোড করার জন্য নিচের Links সেকশন থেকে Download বাটনে ক্লিক করুন।')">How To Download From HRIDOY MELA</button>
+        <button class="guide-btn" onclick="alert('ডাউনলোড করার জন্য নিচের Direct Download বা GoFile/PixelDrain বাটনে ক্লিক করুন।')">How To Download From HRIDOY MELA</button>
       </div>
 
       <!-- Synopsis & Scene Gallery -->
@@ -485,24 +370,60 @@
         <p id="watchCast" class="syn-text">Director & Main Cast details will appear here.</p>
       </div>
 
-      <!-- Links Download Table -->
-      <div id="linksSection" class="links-card">
-        <div class="links-top">
-          <h3>Links</h3>
-          <span class="dl-pill-sm">Download</span>
+      <!-- File Info & Multi-Mirror Download Box -->
+      <div id="linksSection" class="mirror-card">
+        <div class="spec-row">
+          <span class="spec-label">Format</span>
+          <span class="spec-val" id="watchFormat">MKV / MP4</span>
         </div>
-        <div class="links-table-head">
-          <span>Options</span>
-          <span>Quality</span>
-          <span>Language</span>
-          <span>Size</span>
+        <div class="spec-row">
+          <span class="spec-label">Size</span>
+          <span class="spec-val" id="fileSizeText">728.1 MB</span>
         </div>
-        <div class="links-table-row">
-          <a href="#" id="downloadBtn" class="opt-dl-btn" download>⬇ Download</a>
-          <span id="linkQuality">1080p HD</span>
-          <span id="linkLang">Original</span>
-          <span id="fileSizeText">1.50 GB</span>
+        <div class="spec-row">
+          <span class="spec-label">Added on</span>
+          <span class="spec-val" id="watchAdded">December 04, 2026<br>10:44 AM</span>
         </div>
+
+        <p class="dl-note">
+          Note: Use "Direct Download [Super Fast]" or "Log in to download" For High-Speed Download in BD.
+        </p>
+
+        <div class="mirror-stack">
+          <a href="#" id="btnLoginDl" class="mirror-btn m-blue" download>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+            Login To DL [10GBPS]
+          </a>
+
+          <button type="button" class="mirror-btn m-red" onclick="watchOnlineNow()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+            Watch Online [Always Work]
+          </button>
+
+          <a href="#" id="downloadBtn" class="mirror-btn m-orange" download>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+            Direct Download [Super Fast]
+          </a>
+
+          <a href="#" id="btnGofile" class="mirror-btn m-green" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>
+            GoFile DL [Fast]
+          </a>
+
+          <a href="#" id="btnPixel" class="mirror-btn m-purple" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2s.5 3.5-2 6c-2.2 2.2-5 3.5-5 7a5.5 5.5 0 0 0 11 0c0-3-2-5-2-8 0 0 2.5 1.5 2.5 5 0-5.5-4.5-10-4.5-10z"/></svg>
+            PixelDrain DL [20MB/s]
+          </a>
+
+          <a href="#" id="btnMulti" class="mirror-btn m-cyan" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4 17h4v4H4v-4zm6 0h4v4h-4v-4zm6 0h4v4h-4v-4zM10 3h4v4h-4V3zm2 5v4m-6 0h12v5m-12-5v5" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+            MultiUp DL [Fast]
+          </a>
+        </div>
+
+        <p class="dl-note" style="margin-bottom:4px;">
+          Note: Experiencing slow download speed? Try one of the available mirrors.
+        </p>
       </div>
 
       <h2 style="font-size:22px;font-weight:800;margin-bottom:16px;">Related Movies</h2>
@@ -585,8 +506,8 @@
     }
 
     let catalog = [
-      { id: 1, title: "Drones", type: "movie", featured: true, hot: true, year: "2026", rating: "8.2", views: 142, size: "1.85 GB", genres: ["Action", "Adventure"], overview: "An elite mystic warrior confronts an ancient shadow empire.", poster: makePoster("DRONES"), video_url: DEMO_VIDEO },
-      { id: 2, title: "Dhindora", type: "series", seasons: "1 Seasons", featured: false, hot: true, year: "2025", rating: "8.8", views: 212, size: "3.20 GB", genres: ["Drama"], overview: "A hilarious chain of events unfolds for an ordinary family.", poster: makePoster("DHINDORA", "WEB SERIES", "#0284c7"), video_url: DEMO_VIDEO }
+      { id: 1, title: "Drones", type: "movie", featured: true, hot: true, year: "2026", rating: "8.2", views: 142, size: "728.1 MB", format: "MKV", genres: ["Action", "Adventure"], overview: "An elite mystic warrior confronts an ancient shadow empire.", poster: makePoster("DRONES"), video_url: DEMO_VIDEO },
+      { id: 2, title: "Dhindora", type: "series", seasons: "1 Seasons", featured: false, hot: true, year: "2025", rating: "8.8", views: 212, size: "1.25 GB", format: "MKV", genres: ["Drama"], overview: "A hilarious chain of events unfolds for an ordinary family.", poster: makePoster("DHINDORA", "WEB SERIES", "#0284c7"), video_url: DEMO_VIDEO }
     ];
 
     let heroIdx = 0, heroTimer;
@@ -704,7 +625,7 @@
     function handleSearch(e) { e.preventDefault(); const q = document.getElementById("searchInput").value.trim(); if (q) openArchive("search", q); }
     function focusSearch() { goHome(); setTimeout(() => document.getElementById("searchInput").focus(), 200); }
 
-    /* ========== WATCH PAGE & SYNOPSIS LOGIC ========== */
+    /* ========== WATCH PAGE, SYNOPSIS & MULTI-MIRROR LOGIC ========== */
     function switchDetailTab(tab, btn) {
       document.querySelectorAll(".d-tab").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
@@ -739,6 +660,19 @@
       renderScene();
     }
 
+    function formatAddedDate(iso) {
+      const d = iso ? new Date(iso) : new Date();
+      const datePart = d.toLocaleDateString("en-US", { month: "long", day: "2-digit", year: "numeric" });
+      const timePart = d.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: true });
+      return `${datePart}<br>${timePart}`;
+    }
+
+    function watchOnlineNow() {
+      const player = document.getElementById("videoPlayer");
+      player.scrollIntoView({ behavior: "smooth", block: "center" });
+      player.play().catch(() => {});
+    }
+
     async function openWatch(id) {
       const item = catalog.find(i => i.id === id);
       if (!item) return;
@@ -761,10 +695,16 @@
       document.getElementById("watchDesc").textContent = item.overview || "No synopsis added yet.";
       document.getElementById("watchCast").textContent = item.cast_info || `${item.title} (${item.year}) • Genres: ${(item.genres || []).join(", ")}`;
 
+      // File Info & Mirror Links
+      document.getElementById("watchFormat").textContent = item.format || "MKV / MP4";
+      document.getElementById("fileSizeText").textContent = item.size || "728.1 MB";
+      document.getElementById("watchAdded").innerHTML = formatAddedDate(item.created_at);
+
+      document.getElementById("btnLoginDl").href = item.login_dl_url || item.video_url;
       document.getElementById("downloadBtn").href = item.video_url;
-      document.getElementById("linkQuality").textContent = item.quality || "1080p HD";
-      document.getElementById("linkLang").textContent = item.language || "Original";
-      document.getElementById("fileSizeText").textContent = item.size || "1.50 GB";
+      document.getElementById("btnGofile").href = item.gofile_url || item.video_url;
+      document.getElementById("btnPixel").href = item.pixeldrain_url || item.video_url;
+      document.getElementById("btnMulti").href = item.multiup_url || item.video_url;
 
       // Synopsis Scene Slider Setup
       sceneSlides = (Array.isArray(item.screenshots) && item.screenshots.length)
